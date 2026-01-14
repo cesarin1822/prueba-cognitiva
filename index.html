@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prueba de Habilidades Cognitivas 2024 - Formulario</title>
+
+  <!-- Estilos separados -->
+  <link rel="stylesheet" href="assets/styles.css" />
+
+  <!-- MathJax (para fórmulas) -->
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <div class="title">
+        <div>
+          <h1>Proceso Único de Admisión 2024 — Habilidades Cognitivas</h1>
+          <div class="sub">Formulario web con alternativas (A–D). Navega pregunta por pregunta y exporta respuestas en JSON.</div>
+        </div>
+        <div class="pill">
+          <span id="statusAnswered">0</span>/<span id="statusTotal">40</span> respondidas
+        </div>
+      </div>
+      <div class="progress" aria-label="Progreso">
+        <div class="bar" id="progressBar"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid">
+      <div class="card">
+        <div class="qhead">
+          <div class="qnum">Datos del postulante</div>
+          <div class="qmeta">Completa antes de responder</div>
+        </div>
+
+        <div class="row" style="margin-top:12px">
+          <div>
+            <label for="apellidos">APELLIDOS</label>
+            <input id="apellidos" type="text" autocomplete="off" />
+          </div>
+          <div>
+            <label for="nombres">NOMBRES</label>
+            <input id="nombres" type="text" autocomplete="off" />
+          </div>
+          <div>
+            <label for="dni">DNI</label>
+            <input id="dni" type="text" inputmode="numeric" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="footerNote">Tip: el botón “Descargar JSON” guarda también tus datos.</div>
+      </div>
+
+      <div class="card" id="passageCard">
+        <div class="qhead">
+          <div class="qnum" id="passageTitle">Texto</div>
+          <div class="qmeta" id="passageMeta">Lectura</div>
+        </div>
+        <div class="passage" id="passageBody" style="margin-top:12px"></div>
+        <div id="passageExtras"></div>
+      </div>
+
+      <div class="card" id="questionCard">
+        <div class="qhead">
+          <div class="qnum"><span id="qIndex">1</span>. <span id="qShort">Pregunta</span></div>
+          <div class="qmeta">Marca una alternativa</div>
+        </div>
+
+        <div class="qtext" id="qText"></div>
+        <div id="qImage"></div>
+        <div class="opts" id="qOptions"></div>
+
+        <div class="actions">
+        <div class="right">
+            <button id="btnPrev">◀ Anterior</button>
+            <button id="btnNext">Siguiente ▶</button>
+        </div>
+
+        <div class="right">
+            <button id="btnCopy">Copiar respuestas</button>
+            <button id="btnGrade">Calificar</button>
+
+            <!-- 👇 AQUÍ VA -->
+            <button type="button" onclick="enviarWhatsApp()">
+            Enviar por WhatsApp
+            </button>
+
+            <button class="primary" id="btnDownload">Descargar JSON</button>
+        </div>
+        </div>
+
+
+        <div class="footerNote" id="navHint"></div>
+        <div id="scoreBox" class="result hidden"></div>
+      </div>
+
+      
+
+      <div class="card">
+        <div class="qhead">
+          <div class="qnum">Navegación de preguntas</div>
+          <div class="qmeta">Haz clic para ir directamente</div>
+        </div>
+
+        <div id="navGrid" class="nav-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Modal de zoom -->
+  <div id="imgModal" class="img-modal">
+    <img id="imgModalContent" alt="Zoom">
+  </div>
+
+  <!-- JS separado -->
+  <script src="assets/app.js"></script>
+</body>
+</html>
